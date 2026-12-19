@@ -104,6 +104,8 @@ Die Firmware-Grenze von 115 °C muss **über** `CEIL_MAX` liegen und deutlich **
 
 Schritt-für-Schritt-Anleitung mit allen Einstellungen und RPC-Befehlen: [docs/einrichtung.md](docs/einrichtung.md)
 
+Wie das Skript intern arbeitet, für Leute mit Grundkenntnissen in der Programmierung: [docs/skript-erklaerung.md](docs/skript-erklaerung.md)
+
 Getestet mit Firmware 1.7.6 auf einem Shelly Plus 1 (Gen2).
 
 ## Lizenz
