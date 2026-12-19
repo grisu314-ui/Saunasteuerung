@@ -77,7 +77,15 @@ rpc Webhook.Create '{"cid":101,"event":"temperature.change","enable":true,"name"
 `temperature.measurement` löst bei jeder Messung aus. Damit greift die Aktion auch, wenn jemand bei zu
 hoher Temperatur wieder einschaltet. `temperature.change` ist eine redundante Zweitauslösung.
 
-## 7. Skript installieren
+Getestet (Firmware 1.7.6): Mit einer Test-Aktion `ev.tC > 0` fiel das Relais nach 1–6 s ab.
+Das gilt auch bei **aktivem Passwortschutz**: Der lokale Aufruf an `127.0.0.1` wird nicht blockiert.
+
+## 7. Optional: Passwortschutz der Weboberfläche
+
+Unter Settings → Authentication. Der Benutzername ist fest `admin`. Die Cloud-Anbindung der App,
+das Skript und die Übertemperatur-Aktion funktionieren weiter.
+
+## 8. Skript installieren
 
 Weboberfläche → Scripts → Create script → Name `Sauna` → Inhalt von
 [`script/sauna.js`](../script/sauna.js) einfügen → Save → **Start**. Danach „Run on startup“ aktivieren.
@@ -85,7 +93,7 @@ Weboberfläche → Scripts → Create script → Name `Sauna` → Inhalt von
 Per RPC entspricht das `Script.Create`, `Script.PutCode` (in Stücken von ca. 1 kB mit `append`),
 `Script.SetConfig` mit `{"enable":true}` und `Script.Start`.
 
-## 8. Funktionstest (F1 aus!)
+## 9. Funktionstest (F1 aus!)
 
 | Test | Vorgehen | Erwartung |
 |---|---|---|
