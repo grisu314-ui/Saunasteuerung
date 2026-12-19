@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1120" width="1500" height="1120" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">
+  <style>
+    .w { stroke:#222; stroke-width:2; fill:none; }
+    .thin { stroke:#222; stroke-width:1.5; fill:none; }
+    .box { stroke:#222; stroke-width:2; fill:#fff; }
+    .safe { stroke:#b00020; stroke-width:2.5; fill:#fff3f3; }
+    .safew { stroke:#b00020; stroke-width:2.5; fill:none; }
+    .dash { stroke:#666; stroke-width:1.5; fill:none; stroke-dasharray:6 4; }
+    .sec { stroke:#999; stroke-width:1.5; fill:none; stroke-dasharray:10 6; }
+    .t { fill:#222; }
+    .s { fill:#444; font-size:12px; }
+    .h { fill:#222; font-size:18px; font-weight:bold; }
+    .red { fill:#b00020; }
+    .dot { fill:#222; }
+  </style>
+
+  <!-- Titel -->
+  <text x="750" y="34" text-anchor="middle" class="h" font-size="22">Saunasteuerung Shelly Plus 1 + Add-on – Prinzipschaltplan</text>
+  <text x="750" y="56" text-anchor="middle" class="s">Beispiel für einen Saunaofen 3/N/PE AC 400 V. Ausführung nur durch eine Elektrofachkraft. Werte nach Angaben des Ofenherstellers und DIN VDE 0100-703.</text>
+
+  <!-- Abschnittsrahmen -->
+  <rect x="20" y="72" width="700" height="1030" class="sec"/>
+  <rect x="740" y="72" width="740" height="560" class="sec"/>
+  <rect x="740" y="650" width="740" height="452" class="sec"/>
+  <text x="36" y="96" class="h">A  Lastkreis</text>
+  <text x="756" y="96" class="h">B  Steuerkreis AC 230 V</text>
+  <text x="756" y="674" class="h">C  Kleinspannung (Add-on, galvanisch getrennt)</text>
+
+  <!-- ===== A Lastkreis ===== -->
+  <text x="120" y="128" text-anchor="middle" class="t">L1</text>
+  <text x="170" y="128" text-anchor="middle" class="t">L2</text>
+  <text x="220" y="128" text-anchor="middle" class="t">L3</text>
+  <text x="270" y="128" text-anchor="middle" class="t">N</text>
+  <text x="320" y="128" text-anchor="middle" class="t">PE</text>
+  <text x="360" y="128" class="s">Netz 3/N/PE AC 400 V</text>
+
+  <!-- Leiter -->
+  <line x1="120" y1="135" x2="120" y2="640" class="w"/>
+  <line x1="170" y1="135" x2="170" y2="640" class="w"/>
+  <line x1="220" y1="135" x2="220" y2="640" class="w"/>
+  <line x1="270" y1="135" x2="270" y2="640" class="w"/>
+  <line x1="320" y1="135" x2="320" y2="640" class="w" stroke="#2e7d32"/>
+
+  <!-- Q1 FI -->
+  <rect x="100" y="165" width="190" height="55" class="box"/>
+  <text x="195" y="190" text-anchor="middle" class="t">Q1  FI / RCD 4-pol.</text>
+  <text x="195" y="208" text-anchor="middle" class="s">30 mA (Typ nach Hersteller)</text>
+
+  <!-- Abgriff Steuerkreis -->
+  <line x1="120" y1="245" x2="760" y2="245" class="w"/>
+  <circle cx="120" cy="245" r="4" class="dot"/>
+  <line x1="270" y1="258" x2="740" y2="258" class="thin"/>
+  <line x1="740" y1="258" x2="740" y2="560" class="thin"/>
+  <line x1="740" y1="560" x2="790" y2="560" class="thin"/>
+  <circle cx="270" cy="258" r="4" class="dot"/>
+  <text x="400" y="238" class="s">L1 → Steuerkreis (B)</text>
+  <text x="400" y="274" class="s">N → Steuerkreis (B)</text>
+
+  <!-- F1 LS -->
+  <rect x="100" y="290" width="140" height="55" class="box"/>
+  <text x="170" y="314" text-anchor="middle" class="t">F1  LS 3-pol.</text>
+  <text x="170" y="332" text-anchor="middle" class="s">nach Ofenleistung</text>
+
+  <!-- K2 Sicherheitsschuetz -->
+  <rect x="100" y="380" width="140" height="70" class="safe"/>
+  <text x="170" y="405" text-anchor="middle" class="red" font-weight="bold">K2</text>
+  <text x="170" y="423" text-anchor="middle" class="red" font-size="12">Sicherheitsschütz</text>
+  <text x="170" y="440" text-anchor="middle" class="s">3 Schließer, AC-1</text>
+
+  <!-- K1 Betriebsschuetz -->
+  <rect x="100" y="480" width="140" height="70" class="box"/>
+  <text x="170" y="505" text-anchor="middle" class="t" font-weight="bold">K1</text>
+  <text x="170" y="523" text-anchor="middle" class="t" font-size="12">Betriebsschütz</text>
+  <text x="170" y="540" text-anchor="middle" class="s">3 Schließer, AC-1</text>
+
+  <!-- Ofen -->
+  <rect x="80" y="640" width="290" height="90" class="box"/>
+  <text x="120" y="660" text-anchor="middle" class="s">U</text>
+  <text x="170" y="660" text-anchor="middle" class="s">V</text>
+  <text x="220" y="660" text-anchor="middle" class="s">W</text>
+  <text x="270" y="660" text-anchor="middle" class="s">N</text>
+  <text x="320" y="660" text-anchor="middle" class="s">PE</text>
+  <text x="220" y="692" text-anchor="middle" class="t" font-weight="bold">Saunaofen</text>
+  <text x="220" y="712" text-anchor="middle" class="s">Anschluss lt. Typenschild</text>
+
+  <!-- Wirkverbindungen Spulen -> Kontakte -->
+  <line x1="240" y1="415" x2="380" y2="415" class="dash"/>
+  <text x="388" y="419" class="s">Spule K2 in Abschnitt B</text>
+  <line x1="240" y1="515" x2="380" y2="515" class="dash"/>
+  <text x="388" y="519" class="s">Spule K1 in Abschnitt B</text>
+
+  <!-- Hinweise -->
+  <text x="40" y="780" class="h" font-size="16">Funktionsprinzip</text>
+  <text x="40" y="806" class="t">• K1 wird vom Shelly geschaltet (regelt die Temperatur).</text>
+  <text x="40" y="830" class="t">• K2 ist dauerhaft angezogen, solange der STB geschlossen ist.</text>
+  <text x="40" y="854" class="t">• Löst der STB aus, fällt K2 ab → Ofen stromlos,</text>
+  <text x="40" y="878" class="t">   auch wenn K1 verschweißt ist oder Shelly/Skript hängen.</text>
+  <text x="40" y="902" class="t">• Das Shelly-Relais schaltet nur die Schützspule, nie die Ofenlast.</text>
+  <text x="40" y="938" class="h" font-size="16">Hinweise</text>
+  <text x="40" y="964" class="t">• Querschnitte, LS, FI, Schütze nach Ofenleistung und Hersteller.</text>
+  <text x="40" y="988" class="t">• Ofen 1~ 230 V: sinngemäß mit einem Außenleiter.</text>
+  <text x="40" y="1012" class="t">• Leitungen in der Kabine hitzebeständig (z. B. Silikon).</text>
+  <text x="40" y="1036" class="t">• STB nach Auslösung: Ursache klären, Thermosicherung tauschen.</text>
+  <text x="40" y="1060" class="red" font-weight="bold">• Ohne STB keine Inbetriebnahme!</text>
+
+  <!-- ===== B Steuerkreis ===== -->
+  <!-- F2 -->
+  <rect x="760" y="225" width="120" height="40" class="box"/>
+  <text x="820" y="250" text-anchor="middle" class="t">F2  LS B6</text>
+  <!-- L-Schiene -->
+  <line x1="880" y1="245" x2="1420" y2="245" class="w"/>
+  <text x="1426" y="250" class="s">L</text>
+  <!-- N-Schiene -->
+  <line x1="790" y1="560" x2="1420" y2="560" class="thin"/>
+  <text x="1426" y="565" class="s">N</text>
+
+  <!-- Shelly Plus 1 -->
+  <rect x="900" y="330" width="240" height="120" class="box"/>
+  <text x="1020" y="392" text-anchor="middle" class="t" font-weight="bold">Shelly Plus 1</text>
+  <text x="1020" y="410" text-anchor="middle" class="s">Relais potentialfrei (I–O)</text>
+  <text x="920" y="348" text-anchor="middle" class="s">L</text>
+  <text x="960" y="348" text-anchor="middle" class="s">N</text>
+  <text x="1010" y="348" text-anchor="middle" class="s">SW</text>
+  <text x="1070" y="348" text-anchor="middle" class="s">I</text>
+  <text x="1110" y="442" text-anchor="middle" class="s">O</text>
+  <!-- L an Shelly L und I -->
+  <line x1="920" y1="245" x2="920" y2="330" class="w"/>
+  <circle cx="920" cy="245" r="4" class="dot"/>
+  <line x1="1070" y1="245" x2="1070" y2="330" class="w"/>
+  <circle cx="1070" cy="245" r="4" class="dot"/>
+  <!-- N vom Shelly -->
+  <line x1="960" y1="330" x2="960" y2="310" class="thin"/>
+  <line x1="960" y1="310" x2="880" y2="310" class="thin"/>
+  <line x1="880" y1="310" x2="880" y2="560" class="thin"/>
+  <circle cx="880" cy="560" r="4" class="dot"/>
+  <!-- SW frei -->
+  <line x1="1010" y1="330" x2="1010" y2="300" class="thin"/>
+  <line x1="1002" y1="300" x2="1018" y2="300" class="thin"/>
+  <text x="1010" y="292" text-anchor="middle" class="s">frei (detached)</text>
+  <!-- O -> Spule K1 -->
+  <line x1="1110" y1="450" x2="1110" y2="480" class="w"/>
+  <rect x="1085" y="480" width="50" height="40" class="box"/>
+  <line x1="1085" y1="480" x2="1135" y2="520" class="thin"/>
+  <text x="1145" y="505" class="t" font-weight="bold">K1</text>
+  <line x1="1110" y1="520" x2="1110" y2="560" class="thin"/>
+  <circle cx="1110" cy="560" r="4" class="dot"/>
+  <!-- Add-on Verbindung -->
+  <line x1="1020" y1="450" x2="1020" y2="650" class="dash"/>
+  <text x="1012" y="500" text-anchor="end" class="s">Add-on steckt</text><text x="1012" y="516" text-anchor="end" class="s">auf dem Plus 1</text>
+
+  <!-- STB-Zweig -->
+  <line x1="1300" y1="245" x2="1300" y2="330" class="safew"/>
+  <circle cx="1300" cy="245" r="4" class="dot"/>
+  <!-- Oeffner-Symbol -->
+  <line x1="1300" y1="330" x2="1300" y2="350" class="safew"/>
+  <line x1="1300" y1="350" x2="1318" y2="392" class="safew"/>
+  <line x1="1300" y1="388" x2="1322" y2="388" class="safew"/>
+  <line x1="1300" y1="395" x2="1300" y2="420" class="safew"/>
+  <text x="1188" y="362" class="red" font-weight="bold">STB</text>
+  <text x="1188" y="380" class="red" font-size="12">ϑ Öffner</text>
+  <text x="1330" y="345" class="red" font-size="12">Thermosicherung</text>
+  <text x="1330" y="361" class="red" font-size="12">ca. 139 °C, im</text>
+  <text x="1330" y="377" class="red" font-size="12">Fühlergehäuse an der</text>
+  <text x="1330" y="393" class="red" font-size="12">Decke über dem Ofen</text>
+  <text x="1330" y="409" class="red" font-size="12">nicht selbstrückstellend</text>
+  <!-- optional Not-Aus -->
+  <line x1="1300" y1="420" x2="1300" y2="432" class="safew"/>
+  <rect x="1280" y="432" width="40" height="30" class="box"/>
+  <text x="1300" y="452" text-anchor="middle" class="s">S0</text>
+  <text x="1330" y="452" class="s">opt. Not-Aus (Öffner)</text>
+  <line x1="1300" y1="462" x2="1300" y2="480" class="safew"/>
+  <!-- Spule K2 -->
+  <rect x="1275" y="480" width="50" height="40" class="safe"/>
+  <line x1="1275" y1="480" x2="1325" y2="520" class="safew"/>
+  <text x="1335" y="505" class="red" font-weight="bold">K2</text>
+  <line x1="1300" y1="520" x2="1300" y2="560" class="thin"/>
+  <circle cx="1300" cy="560" r="4" class="dot"/>
+
+  <text x="760" y="592" class="s">SW-Eingang des Plus 1 liegt auf Netzpotential:</text><text x="760" y="608" class="s">keine Taster anschließen, auf „detached“ stellen.</text>
+
+  <!-- ===== C Kleinspannung ===== -->
+  <rect x="780" y="700" width="170" height="370" class="box"/>
+  <text x="865" y="890" text-anchor="middle" class="t" font-weight="bold">Shelly</text>
+  <text x="865" y="908" text-anchor="middle" class="t" font-weight="bold">Plus Add-on</text>
+  <text x="940" y="744" text-anchor="end" class="s">VCC</text>
+  <text x="940" y="774" text-anchor="end" class="s">DATA</text>
+  <text x="940" y="804" text-anchor="end" class="s">GND</text>
+  <text x="940" y="954" text-anchor="end" class="s">VREF+R1 OUT</text>
+  <text x="940" y="994" text-anchor="end" class="s">ANALOG IN</text>
+  <text x="940" y="1034" text-anchor="end" class="s">DIGITAL IN</text>
+  <text x="940" y="1064" text-anchor="end" class="s">GND</text>
+
+  <!-- 1-Wire-Bus -->
+  <line x1="950" y1="740" x2="1405" y2="740" class="w" stroke="#c62828"/>
+  <line x1="950" y1="770" x2="1405" y2="770" class="w" stroke="#1565c0"/>
+  <line x1="950" y1="800" x2="1405" y2="800" class="w"/>
+  <text x="1410" y="744" class="s">+3,3 V</text>
+  <text x="1410" y="774" class="s">DQ</text>
+  <text x="1410" y="804" class="s">GND</text>
+
+  <!-- Sensoren -->
+  <g>
+    <line x1="1010" y1="740" x2="1010" y2="830" class="thin"/><circle cx="1010" cy="740" r="3.5" class="dot"/>
+    <line x1="1040" y1="770" x2="1040" y2="830" class="thin"/><circle cx="1040" cy="770" r="3.5" class="dot"/>
+    <line x1="1070" y1="800" x2="1070" y2="830" class="thin"/><circle cx="1070" cy="800" r="3.5" class="dot"/>
+    <rect x="995" y="830" width="90" height="34" class="box"/>
+    <text x="1040" y="852" text-anchor="middle" class="t">DS18B20</text>
+    <text x="1040" y="882" text-anchor="middle" class="s">temperature:100</text>
+    <text x="1040" y="898" text-anchor="middle" class="s">Sitzbank (Anzeige)</text>
+  </g>
+  <g>
+    <line x1="1160" y1="740" x2="1160" y2="830" class="thin"/><circle cx="1160" cy="740" r="3.5" class="dot"/>
+    <line x1="1190" y1="770" x2="1190" y2="830" class="thin"/><circle cx="1190" cy="770" r="3.5" class="dot"/>
+    <line x1="1220" y1="800" x2="1220" y2="830" class="thin"/><circle cx="1220" cy="800" r="3.5" class="dot"/>
+    <rect x="1145" y="830" width="90" height="34" class="box"/>
+    <text x="1190" y="852" text-anchor="middle" class="t">DS18B20</text>
+    <text x="1190" y="882" text-anchor="middle" class="s">temperature:102</text>
+    <text x="1190" y="898" text-anchor="middle" class="s">Kopfhöhe (Regelung)</text>
+  </g>
+  <g>
+    <line x1="1310" y1="740" x2="1310" y2="830" class="thin"/><circle cx="1310" cy="740" r="3.5" class="dot"/>
+    <line x1="1340" y1="770" x2="1340" y2="830" class="thin"/><circle cx="1340" cy="770" r="3.5" class="dot"/>
+    <line x1="1370" y1="800" x2="1370" y2="830" class="thin"/><circle cx="1370" cy="800" r="3.5" class="dot"/>
+    <rect x="1295" y="830" width="90" height="34" class="box"/>
+    <text x="1340" y="852" text-anchor="middle" class="t">DS18B20</text>
+    <text x="1340" y="882" text-anchor="middle" class="s">temperature:101</text>
+    <text x="1340" y="898" text-anchor="middle" class="s">Decke (Übertemp.)</text>
+  </g>
+
+  <!-- Analogtaster mit Pull-up -->
+  <line x1="950" y1="950" x2="1110" y2="950" class="thin"/>
+  <line x1="1110" y1="950" x2="1110" y2="990" class="thin"/>
+  <circle cx="1110" cy="990" r="4" class="dot"/>
+  <line x1="950" y1="990" x2="1180" y2="990" class="thin"/>
+  <circle cx="1180" cy="990" r="3" class="dot"/>
+  <line x1="1180" y1="990" x2="1232" y2="976" class="thin"/>
+  <circle cx="1240" cy="990" r="3" class="dot"/>
+  <line x1="1206" y1="983" x2="1206" y2="968" class="thin"/>
+  <line x1="1198" y1="968" x2="1214" y2="968" class="thin"/>
+  <line x1="1240" y1="990" x2="1290" y2="990" class="thin"/>
+  <text x="1226" y="966" class="s">S2</text>
+  <text x="1120" y="944" class="s">interner 10 kΩ Pull-up: offen ≈ 100 %, gedrückt ≈ 0 %</text>
+  <text x="1300" y="986" class="s">S2 Taster AUS</text>
+  <text x="1300" y="1002" class="s">(analog, Schließer)</text>
+
+  <!-- Digitaltaster -->
+  <line x1="950" y1="1030" x2="1180" y2="1030" class="thin"/>
+  <circle cx="1180" cy="1030" r="3" class="dot"/>
+  <line x1="1180" y1="1030" x2="1232" y2="1016" class="thin"/>
+  <circle cx="1240" cy="1030" r="3" class="dot"/>
+  <line x1="1206" y1="1023" x2="1206" y2="1012" class="thin"/>
+  <line x1="1240" y1="1030" x2="1290" y2="1030" class="thin"/>
+  <circle cx="1290" cy="1030" r="4" class="dot"/>
+  <text x="1300" y="1036" class="s">S1 Taster EIN/AUS</text><text x="1300" y="1052" class="s">(digital, Schließer)</text><text x="1226" y="1012" class="s">S1</text>
+
+  <!-- GND-Rückleiter -->
+  <line x1="1290" y1="990" x2="1290" y2="1060" class="thin"/>
+  <line x1="950" y1="1060" x2="1290" y2="1060" class="thin"/>
+</svg>
